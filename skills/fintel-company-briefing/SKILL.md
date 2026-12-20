@@ -31,6 +31,16 @@ a complete briefing is unavailable; return the supported sections as explicitly 
 without outside-memory substitutes or invented figures. Empty results show coverage, not absence
 of debt, owners or future events.
 
+## Factor Analysis
+
+Include the factor profile near the top of a full briefing when the catalog and access allow it.
+Call `fintel.get_security_factor_profile` directly when an inline chart is useful. If the host will use
+structured results only, select `factor_profile` explicitly in the brief when already using it
+for other sections. Use one read per listing. Include the returned stock-page chart link and a
+compact table in text or exported reports. Keep missing scores marked unavailable and preserve
+each axis's effective date. Use material strengths and weaknesses to guide checks against dated
+company evidence.
+
 ## Research operating contract
 
 Define the requested security/universe, horizon and benchmark; state unspecified or not

@@ -77,6 +77,7 @@ gemini extensions uninstall fintel-gemini
 - "Prepare a Fintel earnings preview for US:NVDA, including consensus and the previous two reported quarters."
 - "Assess US:GME's short-squeeze setup using Fintel short interest, borrowing conditions and price/volume evidence."
 - "Compare US:MSFT with its Fintel curated peers using consistent valuation and growth measures."
+- "Show the AAPL Factor Analysis scores and link me to the stock-page radar chart."
 - "Design, but do not execute or save, a screen for dividend-paying US common stocks with strong cash coverage."
 
 Gemini activates the relevant skill on demand and may ask you to approve skill

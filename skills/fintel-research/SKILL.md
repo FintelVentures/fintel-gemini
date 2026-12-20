@@ -1,6 +1,6 @@
 ---
 name: fintel-research
-description: Answer focused stock, fund, macroeconomic, interest-rate, financial-data or Fintel account questions using the live MCP tool catalog. Use for lookups and general research when no specialist workflow fits; prefer specialist skills for a full assessment.
+description: Answer focused stock, fund, macroeconomic, interest-rate, financial-data or Fintel account questions using the live MCP tool catalog. Use for lookups and general research when no specialist workflow fits; prefer specialist skills for a full assessment. Use for the stock-page Factor Analysis radar chart.
 ---
 
 # Fintel research
@@ -19,6 +19,15 @@ and consolidated list developments to `fintel-watchlist-briefing`. Options marke
 2. Discover what is available from the connector's tool list; the catalog grows, so do not assume a
    fixed set. Pick the fewest tools that answer the question.
 3. Answer first, then support with a short table or bullets of the key figures.
+
+## Factor Analysis
+
+For the stock-page radar chart, spider chart or factor profile, call `fintel.get_security_factor_profile`
+directly with the resolved country and local ticker. Use the inline chart when available.
+Otherwise show the ordered score table and the returned stock-page chart link. Preserve the
+0–100 scale, unavailable axes and each factor's effective date. A missing Dividend score
+does not establish that the company pays no dividend. If the live catalog lacks the tool,
+report the coverage gap and link to the resolved stock-page chart when possible.
 
 ## Tool map (verify against the live tool list)
 

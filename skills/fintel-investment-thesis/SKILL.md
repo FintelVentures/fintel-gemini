@@ -22,6 +22,10 @@ Resolve the security, then gather only what the thesis needs from: ownership
 `fintel.get_security_price_targets`) and rankings (`fintel.get_security_rankings`). Keep the call
 count small; omit optional sources that are irrelevant and say so.
 
+For a factor-related question, use `fintel.get_security_factor_profile` when available to identify
+specific strengths or weaknesses to investigate. Check material drivers using dated financial,
+ownership or sentiment evidence. Preserve missing axes and quote the applicable effective date.
+
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report

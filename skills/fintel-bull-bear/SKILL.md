@@ -19,6 +19,10 @@ Draw evidence from ownership, insider activity, short interest, earnings, analys
 rankings via the Fintel tools. If the user asks which side you favor, apply the opinion rule in the
 conventions: state a provisional preference and the fact that could flip it.
 
+For a factor-related question, use `fintel.get_security_factor_profile` when available to identify
+specific strengths or weaknesses to investigate. Check material drivers using dated financial,
+ownership or sentiment evidence. Preserve missing axes and quote the applicable effective date.
+
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report
