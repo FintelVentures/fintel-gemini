@@ -5,11 +5,11 @@ description: Assess whether a company can support its dividend using payment his
 
 # Dividend sustainability
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Resolve the listing with `fintel.search_securities` first, then reuse the returned country, symbol and company name. Ask for clarification if identity is ambiguous. This is public, read-only research; private account reads and mutations are unnecessary.
 
 Required evidence failures must remain explicit coverage gaps. Empty data does not establish a positive or negative signal. Preserve source dates, units, currencies, missing values and truncation metadata. Cite material observations, distinguish facts from interpretation and assumptions, and write in the user's language. End with a concise coverage note and a relevant next verification step. Do not replace missing Fintel observations with model memory.
-
-Contract: `dividend_sustainability` / `dividend-sustainability-v1`.
 
 Call `fintel.get_security_dividends`, then `fintel.get_security_data_point` separately for the exact keys `DividendCashOpsPayoutRatio`, `DividendPayoutRatio` and `LeverageRatio`. Optional yield or growth data cannot replace those inputs. Preserve financial periods, dates and units; disclose when comparable coverage is unavailable.
 
@@ -17,9 +17,7 @@ Explain payment history and cuts, payout coverage, leverage, counterevidence and
 
 Example: “Is ABC's dividend supported by cash generation?”
 
-Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
-
-## Research operating contract
+## Evidence and conclusions
 
 Define the requested security/universe, horizon and benchmark; state unspecified or not
 applicable rather than inventing them. Validate observation dates, units, financial periods,
@@ -41,3 +39,16 @@ outflows for dividends or count special dividends as recurring requirements. Exa
 debt service, buybacks and liquidity obligations; absent maturity schedules remain unknown.
 If comparable statements are unavailable, label the result a limited proxy review and withhold a
 complete dividend-coverage conclusion. Negative/zero denominators cannot support reassuring ratios.
+
+For latest retained US filing evidence, set `source` to `sec` on
+`fintel.get_security_financial_statement`; the default provider source can lag filings. SEC supports
+annual/quarterly statements and TTM additive income/cash_flow, with per-metric filing and revision
+evidence. Do not add balances, EPS or weighted shares, mix source cohorts, or fill withheld values
+from another source. Preserve fiscal periods, currencies and ratio units: margins are fractions,
+cash-dividend coverage is a multiple. Use only reconciled contiguous quarters for TTM; missing
+revision proof remains unavailable. Provider-typed standalone quarters do not need adjacent-quarter
+subtraction; unverified duration values in `reportedValues` cannot support quarter/runway calculations.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `dividend-sustainability-monitor` if available. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup. Report coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

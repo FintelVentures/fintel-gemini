@@ -2,14 +2,14 @@
 
 Connect [Gemini CLI](https://geminicli.com/) to [Fintel](https://fintel.io) for stock,
 fund, public manager and macroeconomic research. This native Gemini extension
-bundles the remote Fintel MCP connector and 28 on-demand Agent Skills, with the
-same skill content and evaluation references as the Claude and OpenAI packages.
+bundles the remote Fintel MCP connector and 33 on-demand Agent Skills. The
+workflows use the shared Fintel MCP tools and are adapted for Gemini CLI.
 
 ## Requirements
 
 - Gemini CLI **0.68.0 or later** (the version used for validation).
-- A Fintel account and browser access for OAuth sign-in. Available tools, data and
-  API credits depend on that account's permissions and entitlements.
+- Browser access for OAuth sign-in. Sign in to Fintel or create a free account
+  during setup. Available tools, data and API credits depend on your account.
 - Network access to `https://mcp.fintel.io` and `https://fintel.io`, and a local
   loopback callback for sign-in.
 
@@ -53,11 +53,14 @@ Revoke Fintel authorization at https://fintel.io/oauth/connections.
 
 ## Install from GitHub
 
-Once this repository is published at the URL below:
+Gemini CLI prefers the latest tagged GitHub release for this command.
 
 ```sh
 gemini extensions install https://github.com/FintelVentures/fintel-gemini
 ```
+
+To install changes on `main` before they are tagged, clone the repository and
+follow [Install locally](#install-locally).
 
 Update a GitHub installation, then restart Gemini CLI:
 
@@ -73,21 +76,32 @@ gemini extensions uninstall fintel-gemini
 
 ## Try it
 
+- "I'm new to Fintel. Help me find US dividend stocks to research over the next year."
 - "Use Fintel to find Apple's US-listed common stock and show its latest available price, currency and timestamp."
 - "Prepare a Fintel earnings preview for US:NVDA, including consensus and the previous two reported quarters."
 - "Assess US:GME's short-squeeze setup using Fintel short interest, borrowing conditions and price/volume evidence."
 - "Compare US:MSFT with its Fintel curated peers using consistent valuation and growth measures."
 - "Show the AAPL Factor Analysis scores and link me to the stock-page radar chart."
 - "Design, but do not execute or save, a screen for dividend-paying US common stocks with strong cash coverage."
+- "Compare the latest results for my saved Workbench monitor and tell me what changed."
 
 Gemini activates the relevant skill on demand and may ask you to approve skill
 activation or tool calls. The extension preserves those host controls.
 
 ## Bundled skills
 
-Version **0.3.1** matches the portable Claude/OpenAI skill release, including all
-ten R1 investment-question workflows. Each skill documents its evidence,
-coverage limits and applicable evaluation cases.
+Version **0.4.0** adds five workflows and updates the existing skills for the
+current MCP contracts. Factor Analysis includes its dated scores and the
+stock-page chart link. Research, screening, and short-squeeze workflows check
+credits before multi-call work and stop affected calls at quota.
+
+### Getting started and ongoing research
+
+- [Investment research onboarding](skills/investment-research-onboarding/SKILL.md) finds a first bounded research result.
+- [Macro and rates briefing](skills/fintel-macro-rates-briefing/SKILL.md) compares economic observations and rates on aligned dates.
+- [Market breadth briefing](skills/fintel-market-breadth-briefing/SKILL.md) reviews participation, technical measures and coverage.
+- [Recurring research](skills/fintel-recurring-research/SKILL.md) compares saved Workbench captures and supports manual evaluations when no verified scheduler is available.
+- [Research actions](skills/fintel-research-actions/SKILL.md) previews alerts, private notebook writes, watchlist changes and team publishing for approval.
 
 ### Established workflows
 
@@ -103,7 +117,7 @@ coverage limits and applicable evaluation cases.
 
 ### Specialist assessments
 
-- [`fintel-analyst-expectations-review`](skills/fintel-analyst-expectations-review/SKILL.md): Reconcile analyst price targets, rating distributions, fiscal-period forecasts and estimate dispersion for one stock. Use for consensus and disagreement analysis; this surface cannot establish historical earnings-estimate revisions without comparable snapshots.
+- [`fintel-analyst-expectations-review`](skills/fintel-analyst-expectations-review/SKILL.md) reviews analyst targets, forecasts, dispersion and estimate revisions supported by comparable snapshots.
 - [`fintel-biotech-event-due-diligence`](skills/fintel-biotech-event-due-diligence/SKILL.md): Assess trial evidence, success conditions and risks for a published biotech catalyst. Use for event due diligence rather than a calendar lookup, an invented pipeline or individual medical advice.
 - [`fintel-dilution-and-runway`](skills/fintel-dilution-and-runway/SKILL.md): Assess cash runway, funding needs and possible dilution before company milestones using dated financial statements and explicit burn scenarios. Use for liquidity research rather than a generic cash balance lookup.
 - [`fintel-dividend-sustainability`](skills/fintel-dividend-sustainability/SKILL.md): Assess whether a company can support its dividend using payment history, payout coverage and leverage. Use for dividend safety or cut-risk research rather than yield rankings or ex-dividend dates.
@@ -114,11 +128,11 @@ coverage limits and applicable evaluation cases.
 - [`fintel-institutional-positioning`](skills/fintel-institutional-positioning/SKILL.md): Assess disclosed institutional accumulation, distribution, concentration and reporting lag for one stock. Use to interpret positioning rather than just list holders or examine one manager's portfolio.
 - [`fintel-manager-portfolio-review`](skills/fintel-manager-portfolio-review/SKILL.md): Compare one investment manager's latest two disclosed 13F portfolios using amendment-aware changes and concentration evidence. Use for a public manager portfolio; this does not read the user's private portfolio or establish current trades or performance.
 - [`fintel-options-positioning-review`](skills/fintel-options-positioning-review/SKILL.md): Reconcile one stock's options flow, expiration positioning, implied volatility and gamma evidence. Use for options positioning around an event rather than one metric, a leaderboard or an execution strategy.
-- [`fintel-screen-builder`](skills/fintel-screen-builder/SKILL.md): Design, validate and execute custom stock screens with Fintel Workbench. Use for compound filters, formulas, rankings, historical screening, backtests and user-requested saved screens; use stock-discovery for existing leaderboard shortlists.
+- [`fintel-screen-builder`](skills/fintel-screen-builder/SKILL.md) designs, validates and executes custom stock screens with Fintel Workbench, including dated runs and saved-screen follow-ups.
 - [`fintel-short-squeeze-assessment`](skills/fintel-short-squeeze-assessment/SKILL.md): Assess whether one named stock has a supported short-squeeze setup using short interest, borrowing conditions and price/volume evidence. Use for squeeze due diligence rather than a candidate leaderboard or a single short-interest lookup.
 - [`fintel-valuation-expectations`](skills/fintel-valuation-expectations/SKILL.md): Calculate revenue growth implied by a stock's valuation under explicit terminal-multiple, horizon and discount assumptions. Use for reverse valuation rather than a price target or a full DCF.
 
-- [`fintel-technical-analysis`](skills/fintel-technical-analysis/SKILL.md): Describe intraday OHLCV, session VWAP and compatible benchmark comparisons. IEX volume is sampled; historical signal testing is deferred.
+- [`fintel-technical-analysis`](skills/fintel-technical-analysis/SKILL.md) describes intraday OHLCV, session VWAP and compatible benchmark comparisons. Investors Exchange volume is sampled.
 
 ### First packaged investment-question release
 
@@ -137,8 +151,8 @@ Required tool failures, denied access, stale observations and empty datasets mus
 remain explicit gaps. Preserve citations, financial periods, currencies, units,
 reporting lags and truncation metadata. Research does not authorize account edits
 or brokerage trades. Saving lists, alerts, notebooks or screen definitions needs
-explicit user intent; executing a requested screen creates a private expiring
-receipt without saving a definition.
+explicit user approval of the change. Live screens return rows directly. A saved
+monitor capture is a separate action that stores a private snapshot.
 
 The shared skills use canonical `fintel.*` tool names. `GEMINI.md` explains how to
 match these to Gemini's actual exposed tool names without changing portable
@@ -175,35 +189,31 @@ node scripts/validate.mjs
 gemini extensions validate .
 ```
 
-The portable skill source is currently
-`../fintel-api/integrations/openai-plugin/skills`; keep Gemini and Claude skill
-files byte-for-byte identical, including their evaluation references. Copy
-reviewed updates into `skills/` and check both sources before release:
-
-```sh
-node scripts/validate.mjs --skills-source ../fintel-api/integrations/openai-plugin/skills
-node scripts/validate.mjs --skills-source ../fintel-claude/skills
-```
+Compare shared workflow updates with `../fintel-claude/skills` and
+`../fintel-api/integrations/openai-plugin/skills`. Bring over evaluation references
+with the guidance they cover. Keep Gemini's canonical tool references and adapt
+rendering, sign-in, and scheduling instructions to this client. The optional
+`--skills-source` check compares the inventory and contents against a prepared
+Gemini skill tree.
 
 Run the native Gemini skill validator (also run by CI):
 
 ```sh
-validator="$(npm root --global)/@google/gemini-cli/bundle/builtin/skill-creator/scripts/validate_skill.cjs"
+gemini_bundle="$(dirname "$(realpath "$(command -v gemini)")")"
+validator="$gemini_bundle/builtin/skill-creator/scripts/validate_skill.cjs"
 for skill in skills/*; do
   node "$validator" "$PWD/$skill" || exit 1
 done
 ```
 
-Keep the manifest version in sync with the portable release when importing its
-skills; bump it for Gemini-specific fixes too. The version currently starts at
-0.3.1 to identify parity with the existing packages. Server behavior and OAuth
-implementation belong in the application repositories, not this extension.
+Version the Gemini manifest for changes to its bundled workflows or integration.
+Server behavior and OAuth implementation belong in the application repositories.
 Deploying server changes requires the normal application rollout and restart;
 updating this extension requires a Gemini session restart.
 
 Packaging checks do not prove authenticated tool discovery or model behavior.
 Before publishing, complete browser sign-in, confirm the `fintel` tools and all
-28 extension skills are discovered, and run the first read-only example above.
+33 extension skills are discovered, and run a read-only example above.
 Check citations, currency and the returned observation timestamp; distinguish
 latest available from live data. Exercise the adjacent evaluation cases for
 changed workflows. Never commit OAuth tokens or account output as test fixtures.
@@ -215,8 +225,7 @@ requested push, users can install directly from the GitHub URL. A public
 repository with the GitHub topic **gemini-cli-extension** is eligible for automatic
 Gemini gallery discovery. Publishing source does not establish a gallery listing
 or a successful authenticated evaluation. If using a GitHub release, match its
-`v0.3.1` tag to the manifest version; custom release archives must put the manifest
-at the archive root. No platform-specific binaries are needed.
+tag to the manifest version. Put the manifest at the root of any custom archive.
 
 ## Troubleshooting
 

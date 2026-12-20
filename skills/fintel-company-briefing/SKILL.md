@@ -1,35 +1,33 @@
 ---
 name: fintel-company-briefing
-description: Prepare a dated company briefing covering business, valuation, growth, financial strength, ownership and upcoming events. Use for a company overview with research context; use investment-thesis for a developed investment case.
+description: Create a dated company tear sheet covering business, valuation, growth, financial strength, ownership and upcoming events. Use for a company overview with research context.
 ---
 
-# Company research briefing
+# Company briefing
 
-Contract: `company_briefing` / `company-briefing-v1` in the internal agent.
+Provide research support only. Do not provide personalized investment advice.
 
-Resolve the listing with `fintel.search_securities`; reuse the returned country, symbol and
-company name. Inspect the live tool catalog and account entitlements. This is public read-only
-research; private account tools are unnecessary.
-
-Retrieve the profile with `fintel.get_security`, income/balance/cash_flow separately with
-`fintel.get_security_financial_statement`, `ev` with `fintel.get_security_data_point`, a bounded
-`fintel.get_security_owners` page and `fintel.get_security_earnings_calendar` for an explicit event
-window. Use the actual tool schemas for period and pagination arguments. Dividend calendar,
-curated peers or dated prices may enrich the requested scope when available.
-
-Compare matching financial periods, units and currency; never add YTD to standalone quarters or
-silently treat annual revenue as TTM. Compute growth only from comparable periods: current/prior
-minus one, with a positive prior denominator and visible source values. Preserve EV reconciliation
-warnings; a null or inconsistent valuation cannot support a numerical valuation conclusion.
-Statement period ends do not establish publication dates. A bounded holder page cannot establish
-total ownership or exits; separate holding dates from filing dates.
-
-Lead with the assessment, then cover business, valuation, growth, financial strength, ownership
-and upcoming events. Name unsupported sections, debt-maturity/guidance gaps and unknown source
-lineage. Include contrary evidence and verification/change conditions. A failed required tool means
-a complete briefing is unavailable; return the supported sections as explicitly partial evidence,
-without outside-memory substitutes or invented figures. Empty results show coverage, not absence
-of debt, owners or future events.
+1. Resolve the listing with `fintel.search_securities`. Ask if ambiguous. Reuse the returned
+   country, symbol and company name. Check live schemas and entitlement results.
+2. Start with `fintel.get_security_brief` for the overview. Retrieve the company profile with
+   `fintel.get_security`, income, balance and cash flow separately with
+   `fintel.get_security_financial_statement`, EV with `fintel.get_security_data_point`,
+   a bounded `fintel.get_security_owners` page and `fintel.get_security_earnings_calendar`
+   for the relevant event window. Use an explicit forward window of up to 90 days for the next
+   earnings. If the calendar is empty, check the issuer's investor-relations calendar or release
+   announcement when web access is available. Cite the company source or mark the date unavailable.
+   Add peers, prices or dividend dates when requested.
+3. Match statement periods, units and currency. Calculate growth as current/prior − 1 with
+   a positive prior denominator and cite both values. For the latest retained US filings, set
+   `source` to `sec`. Use reconciled contiguous quarters for additive TTM figures only. Keep YTD,
+   standalone quarters and annual figures distinct. Use filing receipts for publication dates.
+   Use related figures from compatible source cohorts. Exclude unreconciled EV, unverified
+   duration values and withheld figures from calculations. If EV is withheld, report available
+   filing-backed debt lines and their period separately. Keep current maturities, noncurrent debt
+   and short-term borrowings distinct, and leave missing components unknown.
+4. Date each ownership observation and distinguish holding dates from filing dates. A bounded
+   holder page supports reported examples only. Explain missing sources and which conclusions
+   depend on them. Produce a partial briefing when a required feed fails.
 
 ## Factor Analysis
 
@@ -41,14 +39,24 @@ compact table in text or exported reports. Keep missing scores marked unavailabl
 each axis's effective date. Use material strengths and weaknesses to guide checks against dated
 company evidence.
 
-## Research operating contract
+## Deliver the tear sheet
 
-Define the requested security/universe, horizon and benchmark; state unspecified or not
-applicable rather than inventing them. Validate observation dates, units, financial periods,
-coverage and conflicting sources before combining evidence. Show formulas, input lineage and
-explicit assumptions for calculations. Keep observations, inferred signals and scenarios separate.
-Return a conclusion with contrary evidence, unresolved questions and what would change the
-assessment. Save or monitor only when requested, through the existing authorization and
-confirmation controls; a research request does not authorize persistent changes.
+Deliver a one-page Markdown report. Lead with a two-sentence assessment and a table for
+business, valuation, growth, financial strength and ownership. Follow with upcoming events
+and what would change the assessment. Put period, units and source links next to material
+figures. If the user requests a file and the workspace permits it, link the file in a short
+chat summary. Otherwise show the report in the CLI response. Use
+`fintel-research-actions` only if the user separately requests account actions.
 
-Read [evaluation cases](references/evaluation-cases.md) when validating or releasing this workflow.
+**Sample (fictional)**
+
+> **Example Industries (US:EXM) · Company tear sheet · 4 Dec 2026**
+>
+> Revenue grew 8% year over year, while operating cash flow fell. The cash conversion decline
+> is the next issue to check.
+>
+> | Evidence | Observation |
+> | --- | --- |
+> | Growth | Q3 revenue USD 540M vs USD 500M (+8%). |
+> | Valuation | EV unavailable because reconciliation failed. |
+> | Next catalyst | 12 Feb earnings, estimated. Check whether operating cash flow recovers. |

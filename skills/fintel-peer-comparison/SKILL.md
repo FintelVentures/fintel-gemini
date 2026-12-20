@@ -5,7 +5,8 @@ description: Compare a company with its curated Fintel peers using consistent gr
 
 # Peer comparison
 
-Uses the existing internal `peer_comparison` contract; the portable skill supplies host instructions.
+Provide research support only. Do not provide personalized investment advice.
+
 Resolve the subject through `fintel.search_securities`, then call both
 `fintel.get_security_peers` and `fintel.get_security_peer_analysis` with its returned country/symbol.
 Preserve the returned peer-selection method and company names. Do not silently replace the curated
@@ -33,7 +34,7 @@ ten axes and 0–100 scale. Show charts side by side where the host supports it 
 table otherwise. Mark unavailable scores and call out differing effective dates. Follow the
 existing peer evidence workflow for the financial metrics and peer-selection provenance.
 
-## Research operating contract
+## Evidence and conclusions
 
 Define the requested security/universe, horizon and benchmark; state unspecified or not
 applicable rather than inventing them. Validate observation dates, units, financial periods,
@@ -43,4 +44,15 @@ Return a conclusion with contrary evidence, unresolved questions and what would 
 assessment. Save or monitor only when requested, through the existing authorization and
 confirmation controls; a research request does not authorize persistent changes.
 
-Read [evaluation cases](references/evaluation-cases.md) when validating or releasing this workflow.
+For monetary comparisons preserve original values/currencies and dated direct or inverse FX
+evidence; missing, contradictory or invalid rates cannot be replaced with current FX. FCF yield
+uses verified matching LTM CFO/capex and a positive dated market cap, with FCF converted into cap
+currency at the cap valuation date. Preserve `original_value`, `original_currency`, `fx_rate`,
+`fx_rate_date` and `fx_valuation_date` from calculation inputs. Display FCF and cap can use their
+own observation-date FX, so dividing displayed values may not reproduce the returned yield.
+Do not override it with that quotient. Respect withheld stale/mixed price bases, unsupported
+non-US split-adjusted growth, missing currencies and source/period coverage.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `valuation-opportunity-monitor` if available. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup. Report coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

@@ -5,11 +5,11 @@ description: Assess trial evidence, success conditions and risks for a published
 
 # Biotech event due diligence
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Resolve the listing with `fintel.search_securities` first, then reuse the returned country, symbol and company name. Ask for clarification if identity is ambiguous. This is public, read-only research; private account reads and mutations are unnecessary.
 
 Required evidence failures must remain explicit coverage gaps. Empty data does not establish a positive or negative signal. Preserve source dates, units, currencies, missing values and truncation metadata. Cite material observations, distinguish facts from interpretation and assumptions, and write in the user's language. End with a concise coverage note and a relevant next verification step. Do not replace missing Fintel observations with model memory.
-
-Contract: `biotech_event_due_diligence` / `biotech-event-due-diligence-v1`.
 
 Call `fintel.get_security_biotech_catalysts`, then `fintel.get_biotech_catalyst` using the selected published event's returned ID whenever the catalog is nonempty. Do not guess IDs or skip detail retrieval. If no published event exists, report that coverage result rather than invent a pipeline. Confirm the selected company, asset, indication, phase, trial and event.
 
@@ -17,4 +17,6 @@ Explain the event, trial evidence, success conditions, risks, verification and c
 
 Example: “What would support or weaken the thesis for ABC's next trial readout?”
 
-Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
+## Recurring research
+
+Revisit the research when a trial result or regulatory update is actually published. Preserve the prior trial design and evidence cutoff before comparing results. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

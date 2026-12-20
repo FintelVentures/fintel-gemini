@@ -5,11 +5,11 @@ description: Assess disclosed institutional accumulation, distribution, concentr
 
 # Institutional positioning
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Resolve the listing with `fintel.search_securities` first, then reuse the returned country, symbol and company name. Ask for clarification if identity is ambiguous. This is public, read-only research; private account reads and mutations are unnecessary.
 
 Required evidence failures must remain explicit coverage gaps. Empty data does not establish a positive or negative signal. Preserve source dates, units, currencies, missing values and truncation metadata. Cite material observations, distinguish facts from interpretation and assumptions, and write in the user's language. End with a concise coverage note and a relevant next verification step. Do not replace missing Fintel observations with model memory.
-
-Contract: `institutional_positioning` / `institutional-positioning-v1`.
 
 Call `fintel.get_security_ownership_activity` for full-population activity totals and `fintel.get_security_owners` for a bounded illustrative holder page. Use the activity summary for counts, exits, concentration and filing freshness. Never aggregate one page into universe totals or infer an exit from absence on a page.
 
@@ -17,4 +17,6 @@ Explain position changes, concentration, counterevidence, reporting lag and cove
 
 Example: “Are institutions accumulating or distributing ABC?”
 
-Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `institutional-accumulation-monitor` if available. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup. Report coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

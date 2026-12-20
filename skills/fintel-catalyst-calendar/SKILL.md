@@ -14,22 +14,27 @@ may also have `fintel.get_security_biotech_catalysts`; use returned published ID
 
 A dated list, soonest first, each item with the event, the date, whether the date is confirmed or
 estimated, and why it matters. Preserve date uncertainty; never present an estimated date as firm.
-Rank by likely relevance and note anything you could not check.
+Rank by likely relevance and note anything you could not check. For dividends, preserve the
+listing identity, ex-date, amount and currency when returned. A dividend amount, projected
+annual payout and yield each represent a different measure.
 
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report
   the as-of date or period the tools return.
 - Use the company `name` returned by Fintel. Never infer a company name from a ticker.
-- Fail closed: if a tool this workflow requires is unavailable or returns nothing, say what is
-  missing and what you could not assess. Do not substitute outside web research or invent figures.
-- Finish with a short coverage note (examined, unavailable, stale), then ONE bounded next step that
-  names its subject, for example "Want me to run an earnings review on NVDA?" A plain "yes" then
-  resumes that action.
+- If a required Fintel tool is unavailable or returns no evidence, identify the gap and explain
+  what remains unassessed. When independent evidence is relevant, cite it separately and describe
+  its coverage. Keep unsupported figures unknown.
+- Finish with a short coverage note (examined, unavailable, stale). If further research would help,
+  suggest one specific read-only follow-up.
 - If asked which option you prefer, answer directly: state the preference first, then the criteria,
   the key assumption, and what would change it. Name the missing fact if evidence is incomplete.
-  Do not refuse with boilerplate such as "I can't give recommendations".
 - Analysis is not authorization. Never create, change or delete anything in the user's Fintel
   account (stock lists, alerts, notebooks, team content) without describing the change and getting
   explicit confirmation first. Read-only lookups need none.
 - This is research support, not personalized investment advice.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `earnings-intelligence` if available. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup. Report coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

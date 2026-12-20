@@ -1,7 +1,7 @@
 {
   "name": "fintel-gemini",
-  "version": "0.3.1",
-  "description": "Research stocks, funds and public manager portfolios with 28 Fintel financial research skills and your Fintel account.",
+  "version": "0.4.0",
+  "description": "Research stocks, funds, public manager portfolios, options and markets with 33 Fintel financial research skills and your Fintel account.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "fintel": {

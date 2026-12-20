@@ -1,20 +1,39 @@
 ---
 name: fintel-unusual-options-investigation
-description: Investigate unusual options trades, sweeps, blocks or flagged volume anomalies for one security using supporting trades and flow context. Use to assess alternative explanations rather than an options overview or a trade recommendation.
+description: Scan the US market for unusual options events or investigate flagged trades for one security. Use for sweeps, blocks, complex prints and same-session flow context.
 ---
 
 # Unusual-options investigation
 
-Contract: `unusual_options_investigation` / `unusual-options-investigation-v1` in the internal agent.
+Provide research support only. Do not provide personalized investment advice.
+
 Resolve the listing with `fintel.search_securities`, then reuse the returned identifiers and name.
 Inspect the live schemas and entitlement results. Public read-only research needs no private tools.
 
-Choose an explicit bounded trade window, preserving the requested session/timezone and filters.
-Call `fintel.get_security_unusual_option_flow`, `fintel.get_security_option_flow` and
-`fintel.get_security_option_flow_summary` for the same window and compatible filters. Inspect
-supporting rows and cursor/limit/truncation metadata. Unusual rows are flagged observations, not
-necessarily the largest trades; preserve source ordering. Page when needed for the requested
-scope and disclose any unexamined remainder. An excerpt's summed premium is not population premium.
+For market-wide sweeps, blocks or complex-flow discovery, start with
+`fintel.scan_unusual_option_flow`. Use a bounded US session and requested filters such as
+signal, minimum premium or days to expiry. Check default exclusions and returned pagination.
+Report the scanned coverage before selecting a listing for investigation. Use
+`fintel.get_options_flow_leaderboard` for a completed-session bullish or bearish score ranking.
+The leaderboard ranks securities, while the scanner returns matching events. If the scanner is
+unavailable or denied, report that gap. A separately requested score ranking or single-listing
+investigation can proceed using its own tools.
+
+For an explicit Options Viewer request, start with the matching scanner or ranking
+tool. Use `limit` set to `25` for market scans or single-ticker prints and `limit` set to `10` for score rankings
+unless the user asks for a different size. For the individual print view set `group_by` to `trade` when calling
+`fintel.get_security_unusual_option_flow`. If the view is unavailable, use the structured tool
+result for a dated summary.
+
+Choose a bounded US trade session. Use `fintel.get_security_unusual_option_flow` with the supported
+`date` argument when the request names a session. The default `event` setting for `group_by` can include
+recorded events, inferred clusters and standalone flagged prints. Set `group_by` to `trade` to
+inspect individual flagged prints. Keep event and constituent totals separate. For supporting
+prints use `fintel.get_security_option_flow`. Its current schema accepts pagination but has no
+session-date filter, so verify the dates of returned prints. The aggregate from
+`fintel.get_security_option_flow_summary` covers the latest completed observed session. Use it
+for a comparison only when its date and coverage match, and report unavailable same-session
+context otherwise. Follow the returned cursor and disclose any unexamined remainder.
 
 For key observations show returned trade identifiers, execution time, contract/strike/expiry,
 size, premium and units, bid/ask context, inferred direction and flag reason. Do not fabricate
@@ -34,14 +53,6 @@ contrary evidence, unresolved questions, change conditions and coverage. If a re
 failed/denied, a full investigation is unavailable; report only the supported partial evidence.
 An empty unusual-trade response is limited coverage and is not proof of no market activity.
 
-## Research operating contract
+## Recurring research
 
-Define the requested security/universe, horizon and benchmark; state unspecified or not
-applicable rather than inventing them. Validate observation dates, units, financial periods,
-coverage and conflicting sources before combining evidence. Show formulas, input lineage and
-explicit assumptions for calculations. Keep observations, inferred signals and scenarios separate.
-Return a conclusion with contrary evidence, unresolved questions and what would change the
-assessment. Save or monitor only when requested, through the existing authorization and
-confirmation controls; a research request does not authorize persistent changes.
-
-Read [evaluation cases](references/evaluation-cases.md) when validating or releasing this workflow.
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `options-market-intelligence` if available. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup. Report coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

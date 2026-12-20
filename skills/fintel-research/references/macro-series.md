@@ -1,24 +1,25 @@
 # Macro series through Fintel MCP
 
-Use the general source/series interface. The live catalog is authoritative; initially `source=fred`
-covers 120 collected series. Discovery is independent of whether observations are retained or fresh.
+Use the general source and series interface. Check the live catalog for current coverage.
+The initial catalog for the `fred` source covered 120 collected series. Discovery is independent of whether observations are retained or fresh.
 
 - `fintel.list_macro_series`: search `query` over native IDs, titles, descriptions and aliases;
   optional source, page and limit. Filters apply before stable ID pagination. Search `risk free rate`
   or `WACC` to find DGS10, `consumer price` for price indexes, or the exact native ID.
 - `fintel.get_macro_series` with `source` and `series_id`: inspect units, seasonal adjustment,
   frequency, original source, citation, terms, available dates and import health.
-- `fintel.get_macro_observations` with the same identity: default `limit=1`, `order=desc`, end UTC
-  today. Optional inclusive `start_date` / `end_date` use YYYY-MM-DD. For history, increase limit
-  (normally up to 250) and use returned `meta.next_args` unchanged for subsequent pages.
+- `fintel.get_macro_observations` with the same identity defaults to a `limit` of one, an
+  `order` of `desc`, and today's UTC date as the end. Optional inclusive `start_date` / `end_date` use YYYY-MM-DD. For history, increase limit
+  (normally up to 250) and use returned `next_args` in the response metadata unchanged for subsequent pages.
 
-Example: `{"source":"fred","series_id":"DGS10","end_date":"2026-11-13","limit":1}`.
+For the latest DGS10 observation through 13 Nov 2026, set the `source` to `fred`, the
+`series_id` to `DGS10`, the `end_date` to `2026-11-13`, and the `limit` to one.
 Use the actual returned date, which can precede the requested cutoff. An explicit missing source
 cell stays unavailable; do not silently skip it, fill it, or turn it into zero. Native values and
 `rate_decimal` are exact decimal strings or null. Zero and negative rates are valid observations.
 
-`rate_decimal` is present only for explicitly typed interest-rate percentages: 4.25 percent becomes
-0.0425. UNRATE is a percentage but is not an interest rate. CPI/PCE indexes are price levels, PAYEMS
+For explicitly typed interest-rate percentages, `rate_decimal` converts 4.25 percent to
+0.0425. Damodaran percentage rates also expose this field. UNRATE keeps its native percentage. CPI/PCE indexes are price levels, PAYEMS
 is an employment level in thousands, and GDP levels may use annualized reporting conventions;
 none of these is automatically a period change or growth rate. Preserve base years, seasonal
 adjustment and scale. For FX, quote `fx_quote_currency` per one `fx_base_currency`; do not invert
@@ -45,3 +46,17 @@ Evaluation examples:
 - DEXUSEU: report USD per EUR with full returned precision.
 - Missing latest source cell: report unavailable with date; no automatic prior-value substitution.
 - History: follow next_args; reject changed-filter cursors and preserve inclusive economic bounds.
+
+## Damodaran country risk estimates
+
+For Damodaran data, set `source` to `damodaran` during discovery. The default remains
+FRED. Discover country/metric IDs rather than assuming ISO codes. Inspect available estimates for
+country risk premium, total equity risk premium, adjusted default spread, corporate tax rate,
+sovereign CDS and CDS-based ERP. Total ERP already includes CRP: adding CRP again double counts it.
+These percentage rates are not interest rates or calculated WACC. Preserve exact percent/decimal
+units, missing source cells, source update date, citation and collection health. Daily collection
+does not imply daily estimate updates, and retained revisions do not establish historical public
+knowledge. No catalog/observation until import means unavailable coverage.
+
+Evaluation: discover an Australian total ERP, preserve its actual source date, and do not add its
+CRP again or call it WACC.
