@@ -35,6 +35,8 @@ Explain inputs, implied expectations, sensitivity, sourced comparison, limitatio
 
 Example: “What revenue growth does ABC's current valuation require?”
 
+For an additional cross-currency valuation input, use `fintel.get_fx_rates` when available. Set `as_of` to the input's valuation date and preserve the original currency, requested date, actual rate date and quote direction. Carry through any FX evidence already returned by Fintel's peer or valuation tools. Leave a conversion unavailable when retained FX is missing.
+
 ## Evidence and conclusions
 
 Define the requested security/universe, horizon and benchmark; state unspecified or not

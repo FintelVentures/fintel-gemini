@@ -1,11 +1,13 @@
 ---
 name: fintel-macro-rates-briefing
-description: Build a dated briefing on inflation, employment, growth, Treasury yields, FX or country risk premiums using retained FRED and Damodaran series. Use for macro and rate comparisons over time or across series.
+description: Build a dated briefing on inflation, employment, growth, Treasury yields, FX or country risk premiums using retained FX, FRED and Damodaran data. Use for macro and rate comparisons over time or across series.
 ---
 
 # Macro and rates briefing
 
 Provide research support only. Do not provide personalized investment advice.
+
+For fiat currency rates and conversions, use `fintel.get_fx_rates` when exposed by the connected server. For a daily chart or period move, call `fintel.get_fx_history` for each pair, ending on or before the last completed UTC date, and compare shared observation dates. Keep quote currency per one base unit, preserve gaps, and cite the returned Fintel pair link. For a named FRED series or a question specifically about Federal Reserve data, use its native series and quote direction with the macro workflow below.
 
 1. Establish the requested geography, indicators, date or lookback, and comparisons. For a curve, identify the tenor and nominal or real basis. For an FX question, identify the currencies and requested orientation. Use only the series needed for the question.
 2. Discover matching series with `fintel.list_macro_series`. Use `source` set to `fred` for economic data or `source` set to `damodaran` for country risk estimates. Reuse returned case-sensitive series IDs. Inspect each selected series with `fintel.get_macro_series` for units, frequency, seasonal adjustment, provider, citations, retained dates and collection health. Explain unavailable requested series.

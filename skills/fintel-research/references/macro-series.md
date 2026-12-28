@@ -1,5 +1,7 @@
 # Macro series through Fintel MCP
 
+For a fiat pair lookup or dated currency conversion, use `fintel.get_fx_rates` when available. Use `fintel.get_fx_history` for daily history and preserve the returned gaps. Rates are quote currency per base unit. Report the actual observation date alongside the requested valuation date and cite the returned pair page. Use the macro tools below for a named FRED currency series and preserve its published orientation.
+
 Use the general source and series interface. Check the live catalog for current coverage.
 The initial catalog for the `fred` source covered 120 collected series. Discovery is independent of whether observations are retained or fresh.
 

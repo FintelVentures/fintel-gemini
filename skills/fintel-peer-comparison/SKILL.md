@@ -26,6 +26,8 @@ would change the comparison. Disclose excluded metrics/names and partial or deni
 either required peer tool fails, stop the complete comparison rather than inventing a substitute
 peer set or full-population ranking. Coverage varies by security and entitlement.
 
+For an additional cross-currency valuation input, use `fintel.get_fx_rates` when available. Set `as_of` to the input's valuation date and preserve the original currency, requested date, actual rate date and quote direction. Carry through any FX evidence already returned by Fintel's peer or valuation tools. Leave a conversion unavailable when retained FX is missing.
+
 ## Factor comparison
 
 When the question calls for comparing factor profiles, use `fintel.get_security_factor_profile` for
