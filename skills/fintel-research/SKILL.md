@@ -125,3 +125,5 @@ purchases and key-limit changes.
 ## Recurring research
 
 When the stated objective benefits from periodic monitoring, use `fintel.get_recurring_research_workflows` if the live tool catalog exposes it. Use the returned cadence and caveats as reference data when proposing timing. Compare observations with the evidence tools named in this skill or the relevant specialist skill. Use the recurring investment research skill for authorized setup. Offer recurring research only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+
+For SEC disclosure wording, exhibits or comparisons, follow fintel-sec-filing-research. Use fintel.list_sec_filings for chronology, fintel.get_sec_filing for known accessions and fintel.search_sec_filings for phrases across indexed documents. Verify with fintel.get_sec_filing_section. Keep structured tools first for numbers, holdings and insider transactions.

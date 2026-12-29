@@ -60,3 +60,5 @@ chat summary. Otherwise show the report in the CLI response. Use
 > | Growth | Q3 revenue USD 540M vs USD 500M (+8%). |
 > | Valuation | EV unavailable because reconciliation failed. |
 > | Next catalyst | 12 Feb earnings, estimated. Check whether operating cash flow recovers. |
+
+For material changes to business risks, follow fintel-sec-filing-research when available. Use structured tools first for metrics. For disclosure claims, locate the filing or exhibit and verify the wording with fintel.get_sec_filing_section. Cite the dated SEC document and section. Flag gaps in partial coverage.

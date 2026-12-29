@@ -56,3 +56,5 @@ Use `fintel-research-actions` only if the user separately requests account actio
 
 For ongoing research, use `fintel.get_recurring_research_workflows` where available for the
 earnings-intelligence cadence. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup.
+
+For prior guidance and its assumptions, follow fintel-sec-filing-research when available. Use structured tools first for metrics. For disclosure claims, locate the filing or exhibit and verify the wording with fintel.get_sec_filing_section. Cite the dated SEC document and section. Flag gaps in partial coverage.

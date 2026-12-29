@@ -52,3 +52,5 @@ Recheck if borrow costs rise and the stock breaks its recent high on stronger vo
 
 For ongoing research, use `fintel.get_recurring_research_workflows` where available for the
 short-squeeze radar or securities lending cadence. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup.
+
+For registered shares versus actual issuance, follow fintel-sec-filing-research when available. Use structured tools first for metrics. For disclosure claims, locate the filing or exhibit and verify the wording with fintel.get_sec_filing_section. Cite the dated SEC document and section. Flag gaps in partial coverage.

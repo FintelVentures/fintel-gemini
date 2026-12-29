@@ -2,8 +2,10 @@
 
 Connect [Gemini CLI](https://geminicli.com/) to [Fintel](https://fintel.io) for stock,
 fund, public manager and macroeconomic research. This native Gemini extension
-bundles the remote Fintel MCP connector and 33 on-demand Agent Skills. The
+bundles the remote Fintel MCP connector and 34 on-demand Agent Skills. The
 workflows use the shared Fintel MCP tools and are adapted for Gemini CLI.
+
+Search indexed SEC filings and exhibits across companies, compare disclosures and cite original SEC documents. Coverage is partial. Try “Compare the risk factors in Apple’s two latest available 10-Ks and cite both reports.”
 
 ## Requirements
 
@@ -213,7 +215,7 @@ updating this extension requires a Gemini session restart.
 
 Packaging checks do not prove authenticated tool discovery or model behavior.
 Before publishing, complete browser sign-in, confirm the `fintel` tools and all
-33 extension skills are discovered, and run a read-only example above.
+34 extension skills are discovered, and run a read-only example above.
 Check citations, currency and the returned observation timestamp; distinguish
 latest available from live data. Exercise the adjacent evaluation cases for
 changed workflows. Never commit OAuth tokens or account output as test fixtures.

@@ -29,3 +29,5 @@ earnings) with the relevant tool and show the returned value next to the claim.
   account (stock lists, alerts, notebooks, team content) without describing the change and getting
   explicit confirmation first. Read-only lookups need none.
 - This is research support, not personalized investment advice.
+
+For the precise claim and any qualifying language, follow fintel-sec-filing-research when available. Use structured tools first for metrics. For disclosure claims, locate the filing or exhibit and verify the wording with fintel.get_sec_filing_section. Cite the dated SEC document and section. Flag gaps in partial coverage.

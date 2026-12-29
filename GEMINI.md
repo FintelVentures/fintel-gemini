@@ -5,6 +5,8 @@ Activate the relevant bundled skill for the requested workflow. Use
 `investment-research-onboarding` when the user asks how to get started and
 `fintel-research` for a focused lookup when no specialist fits.
 
+Use `fintel-sec-filing-research` for disclosure wording, filing comparisons and exhibit citations. Use structured tools for reported metrics.
+
 The portable skills refer to canonical MCP tool names such as
 `fintel.search_securities`. Gemini CLI may prefix or otherwise expose those names
 differently. Match the tool to the connected `fintel` server's live catalog and
