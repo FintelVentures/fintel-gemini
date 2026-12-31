@@ -13,6 +13,12 @@ evidence and its date; any citation mismatch or conflicting dates; and the confi
 justifies. Verify figures that Fintel can check (ownership, insider trades, short interest,
 earnings) with the relevant tool and show the returned value next to the claim.
 
+## Optional US options activity
+
+For US options claims, use `fintel.get_market_options_activity` to check volume above reported open interest or `fintel.get_security_options_activity` for a listing’s own historical volume percentile. Match the claimed date and denominator. A truncated screen cannot disprove a claim. Mark claims about sweeps, buyers or individual trades unverifiable from daily data.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report

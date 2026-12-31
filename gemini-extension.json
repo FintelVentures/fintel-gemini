@@ -1,7 +1,7 @@
 {
   "name": "fintel-gemini",
   "version": "0.4.1",
-  "description": "Research stocks, funds, public manager portfolios, options and markets with 34 Fintel skills. Search SEC filings across companies with partial coverage.",
+  "description": "Research stocks, funds, public manager portfolios and markets with Fintel skills. Search SEC filings across companies with partial coverage.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "fintel": {

@@ -129,7 +129,6 @@ credits before multi-call work and stop affected calls at quota.
 - [`fintel-insider-signal-review`](skills/fintel-insider-signal-review/SKILL.md): Assess the strength of reported insider activity for one company, including transaction types, clusters, timing and alternative explanations. Use to interpret insider signals rather than merely retrieve trades.
 - [`fintel-institutional-positioning`](skills/fintel-institutional-positioning/SKILL.md): Assess disclosed institutional accumulation, distribution, concentration and reporting lag for one stock. Use to interpret positioning rather than just list holders or examine one manager's portfolio.
 - [`fintel-manager-portfolio-review`](skills/fintel-manager-portfolio-review/SKILL.md): Compare one investment manager's latest two disclosed 13F portfolios using amendment-aware changes and concentration evidence. Use for a public manager portfolio; this does not read the user's private portfolio or establish current trades or performance.
-- [`fintel-options-positioning-review`](skills/fintel-options-positioning-review/SKILL.md): Reconcile one stock's options flow, expiration positioning, implied volatility and gamma evidence. Use for options positioning around an event rather than one metric, a leaderboard or an execution strategy.
 - [`fintel-screen-builder`](skills/fintel-screen-builder/SKILL.md) designs, validates and executes custom stock screens with Fintel Workbench, including dated runs and saved-screen follow-ups.
 - [`fintel-short-squeeze-assessment`](skills/fintel-short-squeeze-assessment/SKILL.md): Assess whether one named stock has a supported short-squeeze setup using short interest, borrowing conditions and price/volume evidence. Use for squeeze due diligence rather than a candidate leaderboard or a single short-interest lookup.
 - [`fintel-valuation-expectations`](skills/fintel-valuation-expectations/SKILL.md): Calculate revenue growth implied by a stock's valuation under explicit terminal-multiple, horizon and discount assumptions. Use for reverse valuation rather than a price target or a full DCF.
@@ -142,7 +141,6 @@ New portable workflows:
 
 - [`fintel-company-briefing`](skills/fintel-company-briefing/SKILL.md): business, valuation, growth, financial strength, ownership and events with dated evidence.
 - [`fintel-peer-comparison`](skills/fintel-peer-comparison/SKILL.md): curated peers with consistent growth, profitability and valuation measures.
-- [`fintel-unusual-options-investigation`](skills/fintel-unusual-options-investigation/SKILL.md): flagged trades and same-window context with alternative explanations.
 - [`fintel-watchlist-briefing`](skills/fintel-watchlist-briefing/SKILL.md): dated developments across a requested saved list or supplied universe, without unsolicited changes.
 
 ## Evidence and account boundaries

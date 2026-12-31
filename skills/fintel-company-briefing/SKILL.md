@@ -62,3 +62,9 @@ chat summary. Otherwise show the report in the CLI response. Use
 > | Next catalyst | 12 Feb earnings, estimated. Check whether operating cash flow recovers. |
 
 For material changes to business risks, follow fintel-sec-filing-research when available. Use structured tools first for metrics. For disclosure claims, locate the filing or exhibit and verify the wording with fintel.get_sec_filing_section. Cite the dated SEC document and section. Flag gaps in partial coverage.
+
+## Optional US options activity
+
+For a full US company brief, use `fintel.get_security_options_activity` once when available. Include a short positioning note only for material activity. Identify the call or put bucket, days to expiry, moneyness, volume percentile and sample size. Use the largest series share to flag concentration. Missing coverage need not block the company assessment.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.

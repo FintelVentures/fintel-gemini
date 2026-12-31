@@ -44,3 +44,9 @@ Use the evidence tools named in the relevant specialist skill. Compare the lates
 ## Report changes
 
 Lead with material results and the dates and scope compared. Distinguish an established baseline, a missing baseline, known coverage gaps, quota restrictions and a verified no-change result. An exit from a Workbench result can reflect ranking, universe, or missing inputs. Confirm a stock split or restatement in its source before attributing an observed change to economics. Keep the section brief when there are no material comparable changes. Read [evaluation cases](references/evaluation-cases.md) for representative outcomes.
+
+## Optional US options activity
+
+For cboe-eod-options-positioning, use `fintel.get_market_options_activity` for a market screen of volume above open interest or `fintel.get_security_options_activity` for a named US listing’s historical volume percentile. Reuse the prior session date to check newly available matched OI. Distinguish a delayed OI update from new volume and suppress duplicate alerts.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.

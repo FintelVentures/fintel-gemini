@@ -25,7 +25,6 @@ Provide research support only. Do not provide personalized investment advice.
    windows. Use each period's retained pre-report consensus when comparing surprises. Keep
    currencies, forecast frequencies and GAAP/adjusted figures aligned.
 4. For requested options context use `fintel.get_security_current_range` or
-   `fintel.get_security_implied_volatility` if entitled. Show the quote date, expiry and method.
    Full-expiry premium and a one-session earnings reaction cover different horizons.
    Preserve estimated dates and missing evidence, and flag any conclusions the gaps prevent.
 
@@ -58,3 +57,9 @@ For ongoing research, use `fintel.get_recurring_research_workflows` where availa
 earnings-intelligence cadence. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup.
 
 For prior guidance and its assumptions, follow fintel-sec-filing-research when available. Use structured tools first for metrics. For disclosure claims, locate the filing or exhibit and verify the wording with fintel.get_sec_filing_section. Cite the dated SEC document and section. Flag gaps in partial coverage.
+
+## Optional US options activity
+
+When pre-report positioning matters, use `fintel.get_security_options_activity` with date bounded by the last completed US session before the release and the research cutoff. Cite the expiry bucket and sample size. A bucket can span the event. Verify exact expiries with the chain before attributing activity to earnings.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.

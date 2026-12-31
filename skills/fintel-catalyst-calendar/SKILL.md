@@ -18,6 +18,12 @@ Rank by likely relevance and note anything you could not check. For dividends, p
 listing identity, ex-date, amount and currency when returned. A dividend amount, projected
 annual payout and yield each represent a different measure.
 
+## Optional US options activity
+
+For a specific US catalyst where positioning matters, use `fintel.get_security_options_activity` on the relevant listing. Preserve the observation date and expiry bucket. Verify event timing independently. Volume alone cannot confirm an event or isolate its impact.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report

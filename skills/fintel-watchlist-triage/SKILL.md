@@ -19,6 +19,12 @@ Requires the user's signed-in Fintel account.
 Triage is read-only. Adding or removing list items is a change: describe it and get confirmation.
 Do not use broad outside web search for this workflow.
 
+## Optional US options activity
+
+For a requested options watchlist check, use `fintel.get_security_options_activity` on shortlisted US names. Prioritize unusual historical volume with sufficient observations for follow-up. A missing observation cannot lower a name’s priority. Do not send list metadata.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report

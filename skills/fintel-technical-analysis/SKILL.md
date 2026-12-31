@@ -35,6 +35,12 @@ Use `last_eod_close_date` for daily-close comparisons and `previous_close_date` 
 baseline. Preserve gaps in session, freshness, range, and volume information. Never combine a retained
 older trade with newer daily bars as if they were one observation.
 
+## Optional US options activity
+
+If the user asks whether options activity accompanied a US breakout, check `fintel.get_security_options_activity` for the completed session. Compare the relevant volume percentile with its sample size. Keep EOD contracts separate from intraday equity volume and avoid using later observations as intraday signals.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Recurring research
 
 For session monitoring, compare equal elapsed market windows and preserve the sampling and benchmark caveats. Exclude market holidays. Historical pattern validation remains outside this workflow. Offer recurring research only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

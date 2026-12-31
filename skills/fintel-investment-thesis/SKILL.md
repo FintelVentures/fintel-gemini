@@ -26,6 +26,12 @@ For a factor-related question, use `fintel.get_security_factor_profile` when ava
 specific strengths or weaknesses to investigate. Check material drivers using dated financial,
 ownership or sentiment evidence. Preserve missing axes and quote the applicable effective date.
 
+## Optional US options activity
+
+If a US thesis depends on unusual options volume, check `fintel.get_security_options_activity` against the stated time horizon. Report comparable observations and concentration, and specify which later OI evidence would change the interpretation. Avoid making activity alone a thesis trigger.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report

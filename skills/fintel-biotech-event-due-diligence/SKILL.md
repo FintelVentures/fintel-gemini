@@ -17,6 +17,12 @@ Explain the event, trial evidence, success conditions, risks, verification and c
 
 Example: “What would support or weaken the thesis for ABC's next trial readout?”
 
+## Optional US options activity
+
+For a US catalyst with a positioning question, use `fintel.get_security_options_activity` to inspect historical volume percentiles and concentration. Verify exact expiry against the event window before linking them. Activity cannot estimate approval odds or identify informed traders.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Recurring research
 
 Revisit the research when a trial result or regulatory update is actually published. Preserve the prior trial design and evidence cutoff before comparing results. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

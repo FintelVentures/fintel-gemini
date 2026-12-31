@@ -55,6 +55,12 @@ own observation-date FX, so dividing displayed values may not reproduce the retu
 Do not override it with that quotient. Respect withheld stale/mixed price bases, unsupported
 non-US split-adjusted growth, missing currencies and source/period coverage.
 
+## Optional US options activity
+
+When comparing US options positioning, use `fintel.get_security_options_activity` for the requested peers on the same retained date. Match side, expiry and moneyness buckets and disclose sample sizes. Each percentile uses the listing’s own history. Exclude unavailable comparisons from rankings.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Recurring research
 
 When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `valuation-opportunity-monitor` if available. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup. Report coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

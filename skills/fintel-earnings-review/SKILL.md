@@ -23,6 +23,12 @@ unavailable, stop and say so.
   currency; exact calendar-day reactions are not trading-session moves. Use earnings-preview for
   a pre-announcement briefing and earnings-quality-review for cash conversion analysis.
 
+## Optional US options activity
+
+For a requested US options reaction, use `fintel.get_security_options_activity` for the last pre-release and first completed post-release sessions. Check release timing and actual returned dates. Compare like buckets and separate the later OI observation from the initial reaction. Skip a comparison if both reads resolve to the same date.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report

@@ -52,3 +52,9 @@ Account actions require a separate request through `fintel-research-actions`.
 
 For ongoing research, use `fintel.get_recurring_research_workflows` where available for the
 watchlist-intelligence cadence. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup.
+
+## Optional US options activity
+
+If positioning matters, use `fintel.get_security_options_activity` for material US names already in scope. Compare dated volume percentiles and flag concentrated activity. Avoid a market-wide scan or a call for every holding by default. Keep private list membership out of public queries.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
